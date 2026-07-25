@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BidZone - My Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">BidZone</div>
+    <nav>
+        <a href="HOME.html" class="nav-link">Home</a>
+        <a href="index.html" class="nav-link">Live Auction</a>
+        <a href="profile.html" class="nav-link active">My Profile</a>
+    </nav>
+    <div class="actions">
+        <div class="wallet-chip">
+            <span>Wallet:</span> $<span id="header-wallet">4,580.00</span>
+        </div>
+    </div>
+</header>
+
+<main class="app-container">
+    <section id="view-profile" class="view-section active">
+        <div class="profile-container">
+
+            <!-- Sidebar -->
+            <div class="profile-card">
+                <div class="profile-avatar">AJ</div>
+                <h2 class="profile-name">Alex Johnson</h2>
+                <p class="profile-email">alex.johnson@email.com</p>
+                <div class="profile-status">Active | Verified</div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="profile-main">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h4>Wallet Balance</h4>
+                        <p class="highlight" id="wallet">$4,580.00</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>Total Auctions</h4>
+                        <p id="total">58</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>Auctions Won</h4>
+                        <p id="won">32</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>Auctions Lost</h4>
+                        <p id="lost">26</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>Win Rate</h4>
+                        <p id="rate">55.2%</p>
+                    </div>
+                </div>
+
+                <div class="history-card">
+                    <h3>My Auction History</h3>
+                    <div class="table-wrapper">
+                        <table id="history">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Bid</th>
+                                    <th>Result</th>
+                                    <th>Margin</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-column">
+            <h4>BidZone</h4>
+            <p>Trusted Online Auction Platform</p>
+        </div>
+        <div class="footer-column">
+            <h4>Company</h4>
+            <p>About Us</p>
+            <p>Contact</p>
+        </div>
+        <div class="footer-column">
+            <h4>Support</h4>
+            <p>Help Center</p>
+            <p>Terms &amp; Conditions</p>
+        </div>
+    </div>
+    <div class="copy">&copy; 2026 BidZone. All Rights Reserved.</div>
+</footer>
+
+<script>
+    // Base history (always shown)
+    const baseHistory = [
+        { name: "Vintage Rolex",   bid: 550, result: "Won",  margin: 950, date: "12 Oct 2023" },
+        { name: "DJI Mavic 3 Pro", bid: 8,   result: "Lost", margin: 0,   date: "25 Nov 2023" },
+        { name: "Sony Alpha A1",   bid: 780, result: "Won",  margin: 780, date: "10 Sep 2023" }
+    ];
+
+    function formatCurrency(val) {
+        return val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function init() {
+        // Merge any bids placed on the auction page
+        const stored = JSON.parse(sessionStorage.getItem('bidHistory') || '[]');
+        const history = [...stored, ...baseHistory];
+
+        // Restore wallet if modified
+        const storedWallet = sessionStorage.getItem('walletBalance');
+        const wallet = storedWallet !== null ? parseFloat(storedWallet) : 4580;
+        document.getElementById('wallet').textContent        = '$' + formatCurrency(wallet);
+        document.getElementById('header-wallet').textContent = formatCurrency(wallet);
+
+        // Update win/loss counts dynamically
+        const won  = baseHistory.filter(a => a.result === 'Won').length  + stored.filter(a => a.result === 'Won').length;
+        const lost = baseHistory.filter(a => a.result === 'Lost').length + stored.filter(a => a.result === 'Lost').length;
+        const total = won + lost;
+        document.getElementById('total').textContent = total;
+        document.getElementById('won').textContent   = won;
+        document.getElementById('lost').textContent  = lost;
+        document.getElementById('rate').textContent  = total ? ((won / total) * 100).toFixed(1) + '%' : '0%';
+
+        // Render history table
+        const tbody = document.getElementById('history-tbody');
+        tbody.innerHTML = '';
+        history.forEach(a => {
+            const badge = a.result === 'Won' ? 'won' : 'lost';
+            tbody.innerHTML += `
+                <tr>
+                    <td style="font-weight:600">${a.name}</td>
+                    <td style="font-weight:700;color:var(--accent)">$${formatCurrency(a.bid)}</td>
+                    <td><span class="history-badge ${badge}">${a.result}</span></td>
+                    <td style="font-weight:600">$${formatCurrency(a.margin)}</td>
+                    <td style="color:var(--text-muted);font-size:0.85rem">${a.date}</td>
+                </tr>`;
+        });
+    }
+
+    init();
+</script>
+
+</body>
+</html>

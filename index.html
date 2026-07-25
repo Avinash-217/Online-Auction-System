@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BidZone - Live Auction</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">BidZone</div>
+    <nav>
+        <a href="HOME.html" class="nav-link">Home</a>
+        <a href="index.html" class="nav-link active">Live Auction</a>
+        <a href="profile.html" class="nav-link">My Profile</a>
+    </nav>
+    <div class="actions">
+        <div class="wallet-chip">
+            <span>Wallet:</span> $<span id="header-wallet">4,580.00</span>
+        </div>
+    </div>
+</header>
+
+<main class="app-container">
+
+    <!-- Success Banner -->
+    <div class="auction-container" style="margin-top: 20px; margin-bottom: -20px;">
+        <div class="alert-banner success" id="notification-banner"></div>
+    </div>
+
+    <!-- Live Auction Detail -->
+    <div class="auction-container">
+        <div class="auction-grid">
+
+            <!-- Left: Product Gallery & Info -->
+            <section class="product-gallery">
+                <div class="image-wrapper">
+                    <span class="badge live">LIVE</span>
+                    <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=800" alt="Rolex Submariner Date">
+                </div>
+                <div class="product-info">
+                    <span class="category">Luxury Watches</span>
+                    <h1>Rolex Submariner Date</h1>
+                    <p class="description">
+                        Iconic 41mm stainless steel timepiece designed for sophistication. Features a black dial,
+                        unidirectional rotatable bezel, and oyster bracelet. Waterproof up to 300 meters, driven
+                        by the mechanical calibre 3235.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Right: Bidding Dashboard -->
+            <section class="bidding-dashboard">
+
+                <!-- Countdown Card -->
+                <div class="card status-card">
+                    <div class="status-header">
+                        <span class="pulse-dot"></span>
+                        <span class="status-text">Auction Ends In</span>
+                    </div>
+                    <div class="countdown-timer" id="timer">02d : 15h : 32m : 41s</div>
+                    <div class="stats-row">
+                        <div><strong>23</strong> Bids</div>
+                        <div><strong>12</strong> Active Bidders</div>
+                    </div>
+                </div>
+
+                <!-- Price Overview -->
+                <div class="price-overview">
+                    <div class="price-block">
+                        <span class="label">Current Bid</span>
+                        <span class="value premium" id="current-highest">$1,550.00</span>
+                    </div>
+                    <div class="price-block">
+                        <span class="label">My Wallet Balance</span>
+                        <span class="value balance" id="bidding-wallet">$4,580.00</span>
+                    </div>
+                </div>
+
+                <!-- Bid Entry Form -->
+                <div class="card bidding-action">
+                    <label for="bid-amount" class="input-label">Enter Bid Amount</label>
+                    <div class="input-group">
+                        <span class="currency-symbol">$</span>
+                        <input type="number" id="bid-amount" value="1600" min="1600" step="50">
+                    </div>
+                    <p class="helper-text">Minimum next bid: <span id="min-next">$1,600.00</span></p>
+                    <button class="btn btn-primary" id="place-bid-btn">Place Bid Now</button>
+                </div>
+
+                <!-- Leaderboard -->
+                <div class="card activity-card">
+                    <div class="tabs">
+                        <button class="tab-btn active">Top Bidders</button>
+                        <button class="tab-btn">Live Activity</button>
+                    </div>
+                    <div class="tab-content">
+                        <ul class="leaderboard-list" id="leaderboard">
+                            <li class="rank-1">
+                                <span class="rank">1</span>
+                                <span class="user">Highest Bidder</span>
+                                <span class="amount">$1,550.00</span>
+                            </li>
+                            <li>
+                                <span class="rank">2</span>
+                                <span class="user">User_8429</span>
+                                <span class="amount">$1,450.00</span>
+                            </li>
+                            <li>
+                                <span class="rank">3</span>
+                                <span class="user">User_1102</span>
+                                <span class="amount">$1,350.00</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-column">
+            <h4>BidZone</h4>
+            <p>Trusted Online Auction Platform</p>
+        </div>
+        <div class="footer-column">
+            <h4>Marketplace</h4>
+            <p>Live Auctions</p>
+            <p>Buy Directly</p>
+            <p>Trust &amp; Safety</p>
+        </div>
+        <div class="footer-column">
+            <h4>Company</h4>
+            <p>About Us</p>
+            <p>Careers</p>
+        </div>
+        <div class="footer-column">
+            <h4>Legal &amp; Support</h4>
+            <p>Help Center</p>
+            <p>Terms of Service</p>
+            <p>Privacy Policy</p>
+        </div>
+    </div>
+    <div class="copy">&copy; 2026 BidZone. All Rights Reserved.</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
